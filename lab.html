@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab — C10 Club</title>
+<meta name="description" content="Open the lab: About, Amenities, FAQs, Criteria and Tagline of C10 Club.">
+<link rel="icon" href="assets/images/club-10-badge.jpeg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden;background:#fff radial-gradient(circle,var(--line) 1.4px,transparent 1.6px) 0 0/34px 34px}
+.desk{position:fixed;inset:0}
+.title{position:absolute;top:calc(50% - 4vw);left:50%;translate:-50% -50%;text-align:center;pointer-events:none;width:90vw}
+.title h1{font-weight:900;font-size:clamp(70px,16vw,260px);line-height:.85;letter-spacing:-.05em;color:var(--black)}
+.title p{margin-top:14px;font-weight:600;font-size:clamp(16px,1.6vw,22px);color:#555}
+
+/* desktop icons: images only */
+.ico{position:absolute;left:var(--x);top:var(--y);width:clamp(96px,11vw,170px);display:grid;gap:12px;justify-items:center;text-align:center;font:700 clamp(16px,1.5vw,22px) var(--font);background:none;border:0;cursor:pointer;color:var(--black);
+  rotate:var(--r);opacity:0;animation:pop .9s var(--spring) forwards,bob 5s ease-in-out infinite;animation-delay:calc(var(--i)*.14s + .2s),calc(var(--i)*.14s + 1.4s);z-index:2}
+.ico .pic{width:100%;aspect-ratio:1;border-radius:28%;overflow:hidden;background:var(--bg,#fff);border:3px solid var(--black);box-shadow:0 7px 0 var(--black);transition:transform .5s var(--spring),box-shadow .3s}
+.ico .pic img{width:100%;height:100%;object-fit:contain}
+.ico:hover .pic{transform:translateY(-8px) rotate(-4deg);box-shadow:0 14px 0 var(--c)}
+.ico:active .pic{transform:translateY(5px);box-shadow:0 2px 0 var(--black)}
+.ico .lbl{padding:.2em .7em;border-radius:99px;transition:background .25s,color .25s}
+.ico:hover .lbl,.ico[aria-expanded=true] .lbl{background:var(--c);color:#fff}
+@keyframes pop{from{opacity:0;transform:translateY(90px) scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes bob{50%{translate:0 -10px}}
+
+/* windows */
+.win{position:fixed;z-index:20;width:min(560px,92vw);max-height:min(78vh,720px);display:flex;flex-direction:column;background:#fff;border:3px solid var(--black);border-radius:22px;box-shadow:10px 10px 0 var(--black);overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--c);color:#fff;cursor:grab;touch-action:none;user-select:none;font-weight:800;font-size:19px;border-bottom:3px solid var(--black)}
+.win .bar:active{cursor:grabbing}
+.win .bar h2{flex:1;font-size:inherit;text-align:center;margin-right:30px}
+.win .x{width:22px;height:22px;border-radius:50%;border:2px solid var(--black);background:var(--yellow);cursor:pointer;transition:transform .4s var(--spring),background .2s;padding:0;position:relative}
+.win .x::before,.win .x::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;background:var(--black);translate:-50% -50%;rotate:45deg;opacity:0;transition:opacity .2s}
+.win .x::after{rotate:-45deg}
+.win .x:hover{transform:scale(1.25);background:var(--red)}
+.win .x:hover::before,.win .x:hover::after{opacity:1;background:#fff}
+.win .body{padding:22px;overflow:auto;display:grid;gap:16px;grid-auto-rows:max-content;align-content:start}
+.win .body>*{animation:rise .7s var(--ease) both;animation-delay:calc(var(--k,0)*70ms + .25s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.win p{font-size:18px;line-height:1.45}
+.win .cover{border-radius:14px;overflow:hidden;border:2px solid var(--black);background:var(--soft)}
+.win .cover img{width:100%;height:auto;max-height:60vh;object-fit:contain}
+.win h3{font-size:clamp(26px,3.4vw,38px);line-height:1;letter-spacing:-.02em;font-weight:800}
+
+/* amenities */
+.am{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.am figure{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid var(--black)}
+.am figure{background:var(--soft);transition:transform .45s var(--ease)}
+.am img{width:100%;height:100%;object-fit:contain}
+.am figure:hover{transform:translateY(-4px)}
+.am figcaption{position:absolute;inset:auto 0 0;padding:22px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-weight:700;font-size:14px;line-height:1.1}
+
+/* faqs */
+details{border:2px solid var(--black);border-radius:14px;overflow:hidden;background:#fff}
+summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .45s var(--spring)}
+details[open] summary{background:var(--yellow)}
+details[open] summary::after{transform:rotate(135deg)}
+details p{padding:14px 18px 18px;animation:rise .5s var(--ease)}
+summary:hover{background:var(--soft)}details[open] summary:hover{background:var(--yellow)}
+
+/* criteria */
+.crit{display:grid;gap:10px;list-style:none}
+.crit li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--black);border-radius:14px;font-weight:600;font-size:18px;line-height:1.25;transition:transform .45s var(--spring),background .3s}
+.crit li:hover{transform:translateX(8px);background:var(--soft)}
+.crit .tick{width:44px;height:44px;border-radius:50%;background:var(--green);border:2px solid var(--black);display:grid;place-items:center}
+.crit .tick svg{width:24px;height:24px;stroke:#000;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .55s var(--ease) forwards}
+.crit li:nth-child(2) .tick svg{animation-delay:.7s}.crit li:nth-child(3) .tick svg{animation-delay:.85s}.crit li:nth-child(4) .tick svg{animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* tagline */
+.win p.tg{font-weight:900;font-size:clamp(40px,7vw,70px);line-height:.95;letter-spacing:-.04em}
+.tg span{display:inline-block;animation:wave 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes wave{50%{translate:0 -6px;color:var(--c)}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{align-items:start}
+
+.win.sheet{left:50%;top:50%}
+@media(max-width:700px){
+  .title{top:30%}
+  .ico{width:92px}
+  .win{left:4vw!important;right:4vw;top:auto!important;bottom:70px;width:auto;max-height:70vh;box-shadow:6px 6px 0 var(--black)}
+  .am{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="ast" aria-hidden="true"><svg viewBox="0 0 12.853 13.293"><path d="M 5.507 13.286 L 5.479 8.406 L 1.766 11.174 L 0 7.758 L 4.357 6.267 L 0.731 3.534 L 3.409 0.773 L 6.027 4.5 L 7.489 0 L 10.871 1.836 L 8.165 5.687 L 12.853 5.722 L 12.244 9.538 L 7.834 8.013 L 9.268 12.672 L 5.52 13.293 Z"/></svg></div>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">yx</a>
+  <a class="n-work" href="work.html">work</a>
+  <a class="n-about" href="about.html">about</a>
+  <a class="n-lab" href="lab.html" aria-current="page">lab</a>
+</nav>
+
+<main class="desk" id="desk">
+  <div class="title"><h1>lab</h1><p>Five things to open. Drag the windows around.</p></div>
+
+  <button class="ico" style="--x:11%;--y:20%;--r:-5deg;--i:0;--c:var(--orange)" data-open="about" aria-expanded="false">
+    <span class="pic"><img src="assets/images/club-10-members-entrance.png" alt=""></span><span class="lbl">About</span></button>
+  <button class="ico" style="--x:74%;--y:16%;--r:4deg;--i:1;--c:var(--blue)" data-open="amenities" aria-expanded="false">
+    <span class="pic"><img src="assets/images/aqua-pool-lounge.png" alt=""></span><span class="lbl">Amenities</span></button>
+  <button class="ico" style="--x:23%;--y:60%;--r:3deg;--i:2;--c:var(--magenta)" data-open="faqs" aria-expanded="false">
+    <span class="pic"><img src="assets/images/kids-table-group.png" alt=""></span><span class="lbl">FAQs</span></button>
+  <button class="ico" style="--x:66%;--y:58%;--r:-4deg;--i:3;--c:var(--green)" data-open="criteria" aria-expanded="false">
+    <span class="pic"><img src="assets/images/kids-group-studio-portrait.png" alt=""></span><span class="lbl">Criteria</span></button>
+  <button class="ico" style="--x:44%;--y:70%;--r:6deg;--i:4;--c:var(--orange2)" data-open="tagline" aria-expanded="false">
+    <span class="pic" style="--bg:var(--yellow)"><img src="assets/images/club-10-badge.jpeg" alt="" style="object-fit:contain;padding:10%"></span><span class="lbl">Tagline</span></button>
+</main>
+
+<!-- window contents -->
+<template id="t-about" data-title="About" data-color="var(--orange)">
+  <div class="cover" style="--k:0"><img src="assets/images/club-10-padel-brunch.webp" alt="Brunch at the padel court"></div>
+  <h3 style="--k:1">A Zen Alpha club and living sanctuary.</h3>
+  <p style="--k:2">C10 pairs Stadium Cricket, Swimming Pools, Sports Academies and Non-Alcoholic Party Zones into everyday family memories.</p>
+  <p style="--k:3">Built for ages 7–15, from morning nets to sunset socials, without ever leaving home. Find it at the private gated address of ARIHANT WORLD VILLAS.</p>
+</template>
+
+<template id="t-amenities" data-title="Amenities" data-color="var(--blue)">
+  <div class="am" style="--k:0">
+    <figure><img src="assets/images/cricket-sports-avenues.jpg" alt=""><figcaption>Stadium cricket</figcaption></figure>
+    <figure><img src="assets/images/aqua-pool-lounge.png" alt=""><figcaption>Swimming pools</figcaption></figure>
+    <figure><img src="assets/images/padel-court-mountains.png" alt=""><figcaption>Padel</figcaption></figure>
+    <figure><img src="assets/images/pickleball-rally-court.png" alt=""><figcaption>Pickleball</figcaption></figure>
+    <figure><img src="assets/images/badminton-court-kids.png" alt=""><figcaption>Badminton</figcaption></figure>
+    <figure><img src="assets/images/basketball-court-kids.png" alt=""><figcaption>Basketball</figcaption></figure>
+    <figure><img src="assets/images/climbing-wall.png" alt=""><figcaption>Climbing wall</figcaption></figure>
+    <figure><img src="assets/images/archery-target-practice.png" alt=""><figcaption>Archery</figcaption></figure>
+    <figure><img src="assets/images/bowling-lane-poster.png" alt=""><figcaption>Bowling</figcaption></figure>
+    <figure><img src="assets/images/gaming-lounge-console-play.png" alt=""><figcaption>Gaming lounge</figcaption></figure>
+    <figure><img src="assets/images/salon-and-spa.png" alt=""><figcaption>Salon and spa</figcaption></figure>
+    <figure><img src="assets/images/indoor-play-area.png" alt=""><figcaption>Indoor play</figcaption></figure>
+  </div>
+  <p style="--k:2">Plus non-alcoholic party zones for birthdays and socials.</p>
+</template>
+
+<template id="t-faqs" data-title="FAQs" data-color="var(--magenta)">
+  <details open style="--k:0"><summary>Who is C10 for?</summary><p>Children aged 7–15 and their families.</p></details>
+  <details style="--k:1"><summary>What can kids do here?</summary><p>Play cricket, swim, train in sports academies, climb, shoot arrows, bowl, game and more.</p></details>
+  <details style="--k:2"><summary>Do we have to leave home to use it?</summary><p>No. C10 sits inside the private gated address of ARIHANT WORLD VILLAS.</p></details>
+  <details style="--k:3"><summary>Is alcohol served at parties?</summary><p>No. Every party and social zone is non-alcoholic.</p></details>
+  <details style="--k:4"><summary>Where do I find timings and fees?</summary><p>Ask the C10 team at the club for current timings, fees and bookings.</p></details>
+</template>
+
+<template id="t-criteria" data-title="Criteria" data-color="var(--green)">
+  <div class="cover" style="--k:0"><img src="assets/images/kids-group-studio-portrait.png" alt="Group of kids"></div>
+  <ul class="crit" style="--k:1">
+    <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Age 7–15 for all activity zones</li>
+    <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Access through the gated address of ARIHANT WORLD VILLAS</li>
+    <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Family-first play in shared, non-alcoholic spaces</li>
+    <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Respect for coaches, courts and other members</li>
+  </ul>
+</template>
+
+<template id="t-tagline" data-title="Tagline" data-color="var(--orange2)">
+  <p class="tg" style="--k:0" data-wave>Turning everyday play into family memories.</p>
+  <div class="pair" style="--k:2">
+    <div class="cover"><img src="assets/images/club-party-bubbles.png" alt="Kids at a bubble party"></div>
+    <div class="cover"><img src="assets/images/boy-yellow-basketball.png" alt="Boy with a yellow basketball"></div>
+  </div>
+  <div class="cover" style="--k:3"><img src="assets/images/club-10-padel-table.jpg" alt="Courtside table at the padel court"></div>
+</template>
+
+<script src="assets/js/site.js"></script>
+<script>
+(function(){
+  var desk=document.getElementById('desk'),z=30,open={},spring='cubic-bezier(.34,1.56,.64,1)';
+  var small=function(){return matchMedia('(max-width:700px)').matches};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function build(key){
+    var t=document.getElementById('t-'+key),w=document.createElement('section');
+    w.className='win';w.setAttribute('role','dialog');w.setAttribute('aria-label',t.dataset.title);
+    w.style.setProperty('--c',t.dataset.color);
+    w.innerHTML='<div class="bar"><button class="x" type="button" aria-label="Close '+t.dataset.title+'"></button><h2>'+t.dataset.title+'</h2></div><div class="body"></div>';
+    w.querySelector('.body').appendChild(t.content.cloneNode(true));
+    // wavy tagline letters
+    w.querySelectorAll('[data-wave]').forEach(function(p){
+      var i=0,cols=['var(--orange)','var(--blue)','var(--magenta)','var(--green)'];
+      p.innerHTML=p.textContent.split(' ').map(function(word){
+        return '<span style="--i:'+(i++)+';--c:'+cols[i%4]+'">'+word+'</span>';}).join(' ');
+    });
+    return w;
+  }
+  function origin(btn){var r=btn.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}
+  function front(w){w.style.zIndex=++z}
+  function place(w,n){
+    if(small())return;
+    var W=w.offsetWidth,H=w.offsetHeight,x=Math.max(10,(innerWidth-W)/2+(n%3-1)*60),y=Math.max(70,(innerHeight-H)/2+(n%3-1)*40);
+    w.style.left=x+'px';w.style.top=y+'px';
+  }
+  function drag(w){
+    var bar=w.querySelector('.bar');
+    bar.addEventListener('pointerdown',function(e){
+      front(w);if(small()||e.target.closest('.x'))return;
+      var sx=e.clientX,sy=e.clientY,ox=w.offsetLeft,oy=w.offsetTop;bar.setPointerCapture(e.pointerId);
+      function mv(ev){
+        w.style.left=Math.min(innerWidth-120,Math.max(-w.offsetWidth+120,ox+ev.clientX-sx))+'px';
+        w.style.top=Math.min(innerHeight-60,Math.max(0,oy+ev.clientY-sy))+'px';}
+      function up(){bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up)}
+      bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);
+    });
+    w.addEventListener('pointerdown',function(){front(w)});
+  }
+  function fly(w,btn,dir){
+    var o=origin(btn),r=w.getBoundingClientRect(),dx=o.x-(r.left+r.width/2),dy=o.y-(r.top+r.height/2);
+    var from={transform:'translate('+dx+'px,'+dy+'px) scale(.08) rotate(-12deg)',opacity:0},to={transform:'none',opacity:1};
+    if(reduce)return w.animate([{opacity:dir?0:1},{opacity:dir?1:0}],{duration:1,fill:'both'});
+    return w.animate(dir?[from,to]:[to,from],{duration:dir?650:380,easing:dir?spring:'cubic-bezier(.5,0,.75,0)',fill:'both'});
+  }
+  var count=0;
+  function openWin(key,btn){
+    if(open[key]){front(open[key]);open[key].animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'8px 0'},{translate:'0 0'}],{duration:300});return}
+    var w=build(key);document.body.appendChild(w);place(w,count++);front(w);drag(w);open[key]=w;
+    btn.setAttribute('aria-expanded','true');fly(w,btn,true);
+    w.querySelector('.x').addEventListener('click',function(){closeWin(key,btn)});
+    w.querySelector('.x').focus({preventScroll:true});
+  }
+  function closeWin(key,btn){
+    var w=open[key];if(!w)return;delete open[key];btn.setAttribute('aria-expanded','false');
+    fly(w,btn,false).onfinish=function(){w.remove();btn.focus({preventScroll:true})};
+  }
+  document.querySelectorAll('.ico').forEach(function(b){
+    b.addEventListener('click',function(){openWin(b.dataset.open,b)});
+  });
+  addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var keys=Object.keys(open).sort(function(a,b){return open[b].style.zIndex-open[a].style.zIndex});
+    if(keys.length)closeWin(keys[0],document.querySelector('[data-open="'+keys[0]+'"]'));
+  });
+})();
+</script>
+</body>
+</html>

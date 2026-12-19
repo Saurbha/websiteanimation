@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work — C10 Club</title>
+<meta name="description" content="A look inside C10: courts, pools, play zones and social spaces.">
+<link rel="icon" href="assets/images/club-10-badge.jpeg">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.top{padding-top:150px;padding-bottom:50px}
+.top .h1 em{font-style:normal;color:var(--orange)}
+.top .lead{margin-top:26px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:44px 0 40px}
+.filters button{font:700 18px var(--font);padding:12px 24px;border-radius:99px;border:2px solid var(--black);background:#fff;cursor:pointer;transition:transform .45s var(--spring),background .25s,color .25s}
+.filters button:hover{transform:translateY(-4px) rotate(-2deg)}
+.filters button[aria-pressed=true]{background:var(--black);color:#fff}
+.grid{column-count:4;column-gap:clamp(10px,1.4vw,22px)}
+.tile{position:relative;display:block;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 clamp(10px,1.4vw,22px);border-radius:22px;overflow:hidden;background:var(--soft);transition:opacity .45s var(--ease),transform .6s var(--ease),filter .45s}
+.tile.off{opacity:0;transform:scale(.86);filter:blur(6px);pointer-events:none}
+.tile button{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}
+.tile img{width:100%;height:auto;object-fit:contain}
+.tile:hover,.js .tile.rv.in:hover{transform:translateY(-6px)}
+.tile::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 0 var(--c);transition:box-shadow .35s;pointer-events:none}
+.tile:hover::after{box-shadow:inset 0 0 0 6px var(--c)}
+figcaption{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;padding:10px 16px;border-radius:99px;transform:translateY(130%);transition:transform .55s var(--spring);pointer-events:none}
+.tile:hover figcaption,.tile:focus-within figcaption{transform:none}
+figcaption b{font-size:17px}figcaption span{font-size:14px;color:var(--c);font-weight:700}
+.lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.lb.open{opacity:1;visibility:visible}
+.lb figure{width:min(92vw,1100px);transform:translateY(30px) scale(.92);transition:transform .6s var(--spring)}
+.lb.open figure{transform:none}
+.lb img{width:100%;max-height:78vh;object-fit:contain;border-radius:22px}
+.lb figcaption{position:static;transform:none;margin-top:16px;background:var(--black);color:#fff;display:inline-flex}
+.lb figcaption span{color:var(--yellow)}
+.lb button{position:absolute;font:700 20px var(--font);background:var(--black);color:#fff;border:0;border-radius:99px;padding:14px 22px;cursor:pointer;transition:transform .4s var(--spring),background .3s}
+.lb button:hover{transform:scale(1.1);background:var(--orange)}
+.lb .x{top:24px;right:24px}.lb .p{left:24px;top:50%}.lb .n{right:24px;top:50%}
+@media(max-width:900px){.grid{column-count:2}.lb .p,.lb .n{top:auto;bottom:24px}}
+@media(max-width:480px){.grid{column-count:1}}
+</style>
+</head>
+<body>
+<div class="ast" aria-hidden="true"><svg viewBox="0 0 12.853 13.293"><path d="M 5.507 13.286 L 5.479 8.406 L 1.766 11.174 L 0 7.758 L 4.357 6.267 L 0.731 3.534 L 3.409 0.773 L 6.027 4.5 L 7.489 0 L 10.871 1.836 L 8.165 5.687 L 12.853 5.722 L 12.244 9.538 L 7.834 8.013 L 9.268 12.672 L 5.52 13.293 Z"/></svg></div>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">yx</a>
+  <a class="n-work" href="work.html" aria-current="page">work</a>
+  <a class="n-about" href="about.html">about</a>
+  <a class="n-lab" href="lab.html">lab</a>
+</nav>
+
+<main>
+  <section class="top wrap">
+    <h1 class="h1" data-split>Life at C10, frame by frame.</h1>
+    <p class="lead rv" style="--d:.45s">Courts, pools, play zones and party tables from inside the club.</p>
+    <div class="filters rv" role="group" aria-label="Filter gallery">
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      <button type="button" aria-pressed="false" data-f="sports">Sports</button>
+      <button type="button" aria-pressed="false" data-f="play">Play</button>
+      <button type="button" aria-pressed="false" data-f="social">Social</button>
+      <button type="button" aria-pressed="false" data-f="spaces">Spaces</button>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:clamp(70px,10vw,140px)">
+    <div class="grid" id="grid">
+    <figure class="tile t rv" data-c="social" style="--d:0.00s;--c:var(--orange)">
+      <button type="button" aria-label="Open Members at the entrance"><img src="assets/images/club-10-members-entrance.png" alt="Club 10 members walking in through the entrance" loading="lazy" decoding="async"></button>
+      <figcaption><b>Members at the entrance</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile w rv" data-c="sports" style="--d:0.07s;--c:var(--blue)">
+      <button type="button" aria-label="Open Padel with a mountain view"><img src="assets/images/padel-court-mountains.png" alt="Padel court with mountains behind it" loading="lazy" decoding="async"></button>
+      <figcaption><b>Padel with a mountain view</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="spaces" style="--d:0.14s;--c:var(--green)">
+      <button type="button" aria-label="Open Aqua pool lounge"><img src="assets/images/aqua-pool-lounge.png" alt="Swimming pool and lounge area" loading="lazy" decoding="async"></button>
+      <figcaption><b>Aqua pool lounge</b><span>spaces</span></figcaption>
+    </figure>
+    <figure class="tile t rv" data-c="social" style="--d:0.21s;--c:var(--magenta)">
+      <button type="button" aria-label="Open The crew"><img src="assets/images/kids-group-studio-portrait.png" alt="Group of kids in a studio portrait" loading="lazy" decoding="async"></button>
+      <figcaption><b>The crew</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.00s;--c:var(--orange2)">
+      <button type="button" aria-label="Open Pickleball rally"><img src="assets/images/pickleball-rally-court.png" alt="Players in a pickleball rally" loading="lazy" decoding="async"></button>
+      <figcaption><b>Pickleball rally</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile w rv" data-c="social" style="--d:0.07s;--c:var(--red)">
+      <button type="button" aria-label="Open Padel and brunch"><img src="assets/images/club-10-padel-brunch.webp" alt="Brunch beside the padel court" loading="lazy" decoding="async"></button>
+      <figcaption><b>Padel and brunch</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.14s;--c:var(--orange)">
+      <button type="button" aria-label="Open Climbing wall"><img src="assets/images/climbing-wall.png" alt="Kids on the climbing wall" loading="lazy" decoding="async"></button>
+      <figcaption><b>Climbing wall</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="play" style="--d:0.21s;--c:var(--blue)">
+      <button type="button" aria-label="Open Gaming lounge"><img src="assets/images/gaming-lounge-console-play.png" alt="Kids playing consoles in the gaming lounge" loading="lazy" decoding="async"></button>
+      <figcaption><b>Gaming lounge</b><span>play</span></figcaption>
+    </figure>
+    <figure class="tile w rv" data-c="sports" style="--d:0.00s;--c:var(--green)">
+      <button type="button" aria-label="Open Stadium cricket"><img src="assets/images/cricket-sports-avenues.jpg" alt="Cricket ground at Sports Avenues" loading="lazy" decoding="async"></button>
+      <figcaption><b>Stadium cricket</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="social" style="--d:0.07s;--c:var(--magenta)">
+      <button type="button" aria-label="Open Bubble party"><img src="assets/images/club-party-bubbles.png" alt="Kids at a party filled with bubbles" loading="lazy" decoding="async"></button>
+      <figcaption><b>Bubble party</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.14s;--c:var(--orange2)">
+      <button type="button" aria-label="Open Badminton academy"><img src="assets/images/badminton-court-kids.png" alt="Kids on the badminton court" loading="lazy" decoding="async"></button>
+      <figcaption><b>Badminton academy</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile t rv" data-c="spaces" style="--d:0.21s;--c:var(--red)">
+      <button type="button" aria-label="Open Salon and spa"><img src="assets/images/salon-and-spa.png" alt="Salon and spa interior" loading="lazy" decoding="async"></button>
+      <figcaption><b>Salon and spa</b><span>spaces</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="play" style="--d:0.00s;--c:var(--orange)">
+      <button type="button" aria-label="Open Indoor play area"><img src="assets/images/indoor-play-area.png" alt="Indoor play area for kids" loading="lazy" decoding="async"></button>
+      <figcaption><b>Indoor play area</b><span>play</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.07s;--c:var(--blue)">
+      <button type="button" aria-label="Open Yellow ball, big shot"><img src="assets/images/boy-yellow-basketball.png" alt="Boy holding a yellow basketball" loading="lazy" decoding="async"></button>
+      <figcaption><b>Yellow ball, big shot</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile t rv" data-c="sports" style="--d:0.14s;--c:var(--green)">
+      <button type="button" aria-label="Open Bowling lanes"><img src="assets/images/bowling-lane-poster.png" alt="Bowling lane" loading="lazy" decoding="async"></button>
+      <figcaption><b>Bowling lanes</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="social" style="--d:0.21s;--c:var(--magenta)">
+      <button type="button" aria-label="Open Table talk"><img src="assets/images/kids-table-group.png" alt="Kids sitting around a table" loading="lazy" decoding="async"></button>
+      <figcaption><b>Table talk</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.00s;--c:var(--orange2)">
+      <button type="button" aria-label="Open Archery range"><img src="assets/images/archery-target-practice.png" alt="Archery target practice" loading="lazy" decoding="async"></button>
+      <figcaption><b>Archery range</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile w rv" data-c="social" style="--d:0.07s;--c:var(--red)">
+      <button type="button" aria-label="Open Courtside table"><img src="assets/images/club-10-padel-table.jpg" alt="Table by the padel court" loading="lazy" decoding="async"></button>
+      <figcaption><b>Courtside table</b><span>social</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="sports" style="--d:0.14s;--c:var(--orange)">
+      <button type="button" aria-label="Open Basketball court"><img src="assets/images/basketball-court-kids.png" alt="Kids on the basketball court" loading="lazy" decoding="async"></button>
+      <figcaption><b>Basketball court</b><span>sports</span></figcaption>
+    </figure>
+    <figure class="tile  rv" data-c="spaces" style="--d:0.21s;--c:var(--blue)">
+      <button type="button" aria-label="Open Art gallery"><img src="assets/images/art-gallery-visitor.jpeg" alt="Visitor in the art gallery" loading="lazy" decoding="async"></button>
+      <figcaption><b>Art gallery</b><span>spaces</span></figcaption>
+    </figure>
+    <figure class="tile t rv" data-c="sports" style="--d:0.00s;--c:var(--green)">
+      <button type="button" aria-label="Open Badminton rally"><img src="assets/images/badminton-court-rally.png" alt="Badminton rally in progress" loading="lazy" decoding="async"></button>
+      <figcaption><b>Badminton rally</b><span>sports</span></figcaption>
+    </figure>
+    <!-- <figure class="tile  rv" data-c="sports" style="--d:0.07s;--c:var(--magenta)">
+      <button type="button" aria-label="Open Brick wall hoops"><img src="assets/images/kids-brick-wall-basketball.png" alt="Kids with a basketball against a brick wall" loading="lazy" decoding="async"></button>
+      <figcaption><b>Brick wall hoops</b><span>sports</span></figcaption>
+    </figure> -->
+    <!-- <figure class="tile  rv" data-c="spaces" style="--d:0.14s;--c:var(--orange2)">
+      <button type="button" aria-label="Open Project brochure"><img src="assets/images/project-brochure.webp" alt="Club 10 project brochure" loading="lazy" decoding="async"></button>
+      <figcaption><b>Project brochure</b><span>spaces</span></figcaption>
+    </figure> -->
+    </div>
+
+  </section>
+
+  <footer class="foot">
+    <h2 class="h2" data-split>Want the short version?</h2>
+    <a class="btn rv" href="lab.html">open the lab</a>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" type="button" aria-label="Close">close</button>
+  <button class="p" type="button" aria-label="Previous">prev</button>
+  <button class="n" type="button" aria-label="Next">next</button>
+  <figure><img alt=""><figcaption><b></b><span></span></figcaption></figure>
+</div>
+<script src="assets/js/site.js"></script>
+<script>
+(function(){
+  var tiles=[].slice.call(document.querySelectorAll('.tile'));
+  // filter
+  document.querySelectorAll('.filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      var f=b.dataset.f;
+      tiles.forEach(function(t){
+        var show=f==='all'||t.dataset.c===f;
+        t.classList.toggle('off',!show);
+        clearTimeout(t._h);
+        if(show){t.hidden=false}else{t._h=setTimeout(function(){t.hidden=true},450)}
+      });
+    });
+  });
+  // lightbox
+  var lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('b'),cat=lb.querySelector('figcaption span'),cur=0,last;
+  function vis(){return tiles.filter(function(t){return !t.hidden})}
+  function show(i){var v=vis();cur=(i+v.length)%v.length;var t=v[cur],im=t.querySelector('img');
+    img.src=im.src;img.alt=im.alt;cap.textContent=t.querySelector('b').textContent;cat.textContent=t.dataset.c}
+  function open(t){last=t;lb.classList.add('open');show(vis().indexOf(t));lb.querySelector('.x').focus()}
+  function close(){lb.classList.remove('open');if(last)last.querySelector('button').focus()}
+  tiles.forEach(function(t){t.querySelector('button').addEventListener('click',function(){open(t)})});
+  lb.querySelector('.x').onclick=close;
+  lb.querySelector('.p').onclick=function(){show(cur-1)};
+  lb.querySelector('.n').onclick=function(){show(cur+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+})();
+</script>
+</body>
+</html>
