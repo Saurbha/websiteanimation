@@ -57,6 +57,7 @@
         set.call(this, v);
       });
       wrap(HTMLVideoElement.prototype, 'poster', function (v, set) {
+        if (localHeroVideo(this)) { this.removeAttribute('poster'); return; }
         if (external(v) || !v) v = this.__c10p || pick(v || this.currentSrc || Math.random());
         else if (isLocalImg(v)) this.__c10p = v;
         set.call(this, v);
@@ -65,6 +66,7 @@
       Element.prototype.setAttribute = function (n, v) {
         var k = String(n).toLowerCase(), t = this.tagName;
         if (t === 'IMG' || t === 'VIDEO' || t === 'SOURCE') {
+          if (t === 'VIDEO' && k === 'poster' && localHeroVideo(this)) { this.removeAttribute('poster'); return; }
           if (k === 'src' && external(v)) {
             if (t === 'IMG') v = this.__c10 || pick(v);
             else {
@@ -106,6 +108,7 @@
             if (isLocalImg(p)) el.__c10p = p;
             var vs = el.getAttribute('src');
             var local = localHeroVideo(el);
+            if (local && p) el.removeAttribute('poster');
             if (local && !vs) {
               el.setAttribute('src', local);
               try { el.load(); } catch (e) {}
