@@ -1,10 +1,4 @@
 /* C10 shared styles — same fonts, colours and corner nav as the home page */
-@font-face{font-family:"Outfit";src:url("https://framerusercontent.com/third-party-assets/fontshare/wf/RPEPC24XXAVK6EWUOKWQUPTOZQR35AS2/BVWMEQ5ZCLZP2VOXOHXQDCZADXNFBXUF/5REHZLR2B5PQAKMITIQJK6BDK34RDHS4.woff2");font-display:swap;font-weight:400}
-@font-face{font-family:"Outfit";src:url("https://framerusercontent.com/third-party-assets/fontshare/wf/YEOHRCKDRRMJG7KXODMRI7H3TDTC7DCR/GSC37XQOTJL5UUXY7GT63Z6TK3GPURF7/3JX43FCBGINLH25MK4NSVCHCDXUSMHUE.woff2");font-display:swap;font-weight:500}
-@font-face{font-family:"Outfit";src:url("https://framerusercontent.com/third-party-assets/fontshare/wf/LLL2G3NRT7NQD2GKJUPGXM7TQ2DC6HXX/PW5PSBLUQB3EYD5A5UFT4XOSWCSQOKTH/P65L7VCWZE3ZYHD2XJZ2WDLQCATH7Y3R.woff2");font-display:swap;font-weight:600}
-@font-face{font-family:"Outfit";src:url("https://framerusercontent.com/third-party-assets/fontshare/wf/EUV6IZMPXOYBUY6KFIXKZWM47ESY5XYA/BLW2AGODUKQKRMYEVOEMMPY2ITRKBJIP/OKGWSU2PUNNFKQVFV2XFOSAHRXYREMR2.woff2");font-display:swap;font-weight:700}
-@font-face{font-family:"Outfit";src:url("https://framerusercontent.com/third-party-assets/fontshare/wf/WAAMEHKHJC5RGH5HYZXARMZDOGNO2EWO/IMX7NRNUMJVK7YFRJRZSA3UNPLUBPYIJ/QWBFHLNJNNJC3X2PA4WN6Q2H5G7OG6MX.woff2");font-display:swap;font-weight:900}
-
 :root{
   --white:#fff;--black:#000;--orange:#fe3c01;--orange2:#ff6200;--yellow:#ffe815;
   --pink:#ff75f6;--magenta:#ff30b3;--green:#8bc200;--lime:#45ff08;--blue:#0b1dff;
